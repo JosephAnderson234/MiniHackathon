@@ -18,6 +18,35 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), "/not-found");
     }
 
+    @ExceptionHandler(CustomerNotFoundException.class)
+    public ResponseEntity<Object> handleCustomerNotFound(CustomerNotFoundException ex) {
+        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), "/customer-not-found");
+    }
+
+    @ExceptionHandler(VendorNotFoundException.class)
+    public ResponseEntity<Object> handleVendorNotFound(VendorNotFoundException ex) {
+        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), "/vendor-not-found");
+    }
+
+    @ExceptionHandler(ProductNotFoundException.class)
+    public ResponseEntity<Object> handleProductNotFound(ProductNotFoundException ex) {
+        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), "/product-not-found");
+    }
+
+    @ExceptionHandler(OrderNotFoundException.class)
+    public ResponseEntity<Object> handleOrderNotFound(OrderNotFoundException ex) {
+        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), "/order-not-found");
+    }
+
+    @ExceptionHandler(OutOfStockException.class)
+    public ResponseEntity<Object> handleOutOfStock(OutOfStockException ex) {
+        return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), "/out-of-stock");
+    }
+
+    @ExceptionHandler(DuplicateEmailException.class)
+    public ResponseEntity<Object> handleDuplicateEmail(DuplicateEmailException ex) {
+        return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), "/duplicate-email");
+    }
 
     // Ejemplo de us: este es un error genérico, ver ResourceNotFoundException para un ejemplo específico
     @ExceptionHandler(Exception.class)
